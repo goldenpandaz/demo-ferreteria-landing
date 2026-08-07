@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferretería La Central — Pereira</title>
+  <meta name="description" content="Ferretería La Central en Pereira: herramientas, materiales de construcción, pintura, eléctrico y plomería con atención rápida y precios justos.">
+
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Reemplazar la URL de Google Fonts por las tipografías del rubro (ver cap. 6 y 13 del playbook) -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Orden importa: variables primero (paleta/tipografía), después el resto -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+
+  <div id="navbar-placeholder"></div>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <!-- Bloque de color sólido (var(--color-dark)), no imagen de fondo con overlay:
+         la foto va aparte, en un recuadro chico con marco y sombra dura desplazada. -->
+    <section id="inicio" class="hero">
+      <div class="container hero__grid">
+        <div data-reveal>
+          <span class="badge">Pereira</span>
+          <h1 class="hero__title">Todo para tu obra, <span>en un solo lugar</span></h1>
+          <p class="hero__lead">Herramientas, materiales y asesoría real para que tu proyecto no se frene.</p>
+          <div class="hero__actions">
+            <a href="https://wa.me/573128622945" target="_blank" rel="noopener" class="btn btn--accent">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.35 0-2.6-.32-3.7-.9L3 21l1.9-5.7A8.46 8.46 0 0 1 3.5 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"/><path fill="currentColor" stroke="none" d="M16.4 14.4c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-.7-.3-1.4-.8-2-1.4-.5-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.3.2-.4.1-.1 0-.3 0-.4-.1-.1-.5-1.3-.7-1.8-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.1 1.6 2.5 4 3.5.6.2 1 .4 1.3.5.6.2 1.1.1 1.5-.1.5-.2 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.1-.4-.2Z"/></svg>
+              Cotiza por WhatsApp
+            </a>
+            <a href="#servicios" class="btn btn--outline">Ver servicios</a>
+          </div>
+        </div>
+        <div class="hero__photo" data-reveal>
+          <img src="assets/images/hero.png" alt="Interior de Ferretería La Central con estanterías de herramientas y materiales" loading="eager">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FRANJA DE CONFIANZA ================= -->
+    <!-- Barra de alto contraste entre hero y servicios: 3 puntos cortos, sin secciones intermedias que resten peso. -->
+    <section class="trust-strip">
+      <div class="container trust-strip__inner" data-reveal>
+        <div class="trust-strip__item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="7" width="15" height="10" rx="1"/><path d="M16 10h4l3 3v4h-7"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>
+          <p>Domicilios <strong>el mismo día</strong> en Pereira</p>
+        </div>
+        <div class="trust-strip__item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <p><strong>+15 años</strong> sirviendo al barrio</p>
+        </div>
+        <div class="trust-strip__item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 12.3 12.7 20.2a2 2 0 0 1-2.83 0l-6.07-6.07a2 2 0 0 1 0-2.83L11.7 3.3a2 2 0 0 1 1.42-.6H19a2 2 0 0 1 2 2v5.58a2 2 0 0 1-.6 1.42Z"/><circle cx="15.5" cy="7.5" r="1"/></svg>
+          <p>Marcas <strong>nacionales e importadas</strong>, todas con garantía</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICIOS ================= -->
+    <!-- Tiles grandes con bloque de color sólido (rota entre dark/primary/secondary), no cards chicas de texto. -->
+    <section id="servicios" class="section section--blueprint">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="eyebrow">Qué ofrecemos</span>
+          <h2>Nuestros servicios</h2>
+          <p>Encontrás todo lo que necesitás para construir, arreglar o remodelar.</p>
+        </div>
+
+        <div class="tiles-grid">
+          <div class="tile tile--dark" data-reveal>
+            <svg class="tile__icon icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 1 5.4-5.4l-3-3-3 3Z"/></svg>
+            <h3>Herramientas</h3>
+            <p>Manuales y eléctricas, de las marcas en las que confiás.</p>
+          </div>
+          <div class="tile tile--primary" data-reveal>
+            <svg class="tile__icon icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg>
+            <h3>Materiales de construcción</h3>
+            <p>Cemento, varillas, bloques y arena para cada etapa de obra.</p>
+          </div>
+          <div class="tile tile--secondary" data-reveal>
+            <svg class="tile__icon icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l3 3-9 9 3 3 9-9 3 3"/><path d="M14 4l6 6"/></svg>
+            <h3>Pintura</h3>
+            <p>Colores, brochas y rodillos para dejar todo como nuevo.</p>
+          </div>
+          <div class="tile tile--primary" data-reveal>
+            <svg class="tile__icon icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="14" rx="2"/><path d="M9 3v4M15 3v4"/><circle cx="10" cy="12" r="0.5" fill="currentColor"/><circle cx="14" cy="12" r="0.5" fill="currentColor"/></svg>
+            <h3>Eléctrico</h3>
+            <p>Cables, tomas, breakers y accesorios para instalaciones seguras.</p>
+          </div>
+          <div class="tile tile--dark" data-reveal>
+            <svg class="tile__icon icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0C6 10.2 9 7 12 3Z"/></svg>
+            <h3>Plomería</h3>
+            <p>Tubos, llaves y conexiones para que no se te vaya el agua.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALERÍA ================= -->
+    <section id="galeria" class="section section--alt">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="eyebrow">Conocenos</span>
+          <h2>Galería</h2>
+        </div>
+
+        <div class="gallery lightbox-gallery" data-reveal>
+          <div class="gallery__item gallery__item--tall"><img src="assets/images/galeria-1.png" alt="Estantería surtida con herramientas y materiales de construcción" loading="lazy"></div>
+          <div class="gallery__item"><img src="assets/images/galeria-2.png" alt="Fachada del local de Ferretería La Central en Pereira" loading="lazy"></div>
+          <div class="gallery__item"><img src="assets/images/galeria-3.png" alt="Exhibidor de pinturas y accesorios para pintar" loading="lazy"></div>
+          <div class="gallery__item"><img src="assets/images/galeria-4.png" alt="Sección de materiales eléctricos y plomería" loading="lazy"></div>
+          <div class="gallery__item"><img src="assets/images/galeria-5.png" alt="Mostrador de atención al cliente con personal asesorando" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BENEFICIOS ("Por qué elegirnos") ================= -->
+    <!-- Lista numerada en vez de cards: variedad de peso visual frente a las tiles de Servicios y las cards de Testimonios. -->
+    <section id="beneficios" class="section">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="eyebrow">Por qué elegirnos</span>
+          <h2>Por qué comprarnos</h2>
+        </div>
+
+        <div class="benefits-list">
+          <div class="benefits-list__item" data-reveal>
+            <span class="benefits-list__index" aria-hidden="true">01</span>
+            <div>
+              <h3>Precios justos</h3>
+              <p>Sin sobrecostos: te cotizamos claro y sin sorpresas.</p>
+            </div>
+          </div>
+          <div class="benefits-list__item" data-reveal>
+            <span class="benefits-list__index" aria-hidden="true">02</span>
+            <div>
+              <h3>Variedad de productos</h3>
+              <p>Miles de referencias, casi siempre tenemos lo que buscás.</p>
+            </div>
+          </div>
+          <div class="benefits-list__item" data-reveal>
+            <span class="benefits-list__index" aria-hidden="true">03</span>
+            <div>
+              <h3>Atención que sabe</h3>
+              <p>Te asesoramos de verdad, no solo te vendemos.</p>
+            </div>
+          </div>
+          <div class="benefits-list__item" data-reveal>
+            <span class="benefits-list__index" aria-hidden="true">04</span>
+            <div>
+              <h3>Domicilios rápidos</h3>
+              <p>Te lo llevamos a la obra el mismo día en Pereira.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA INTERMEDIO ================= -->
+    <section class="cta-banner">
+      <div class="container cta-banner__inner" data-reveal>
+        <div class="cta-banner__text">
+          <h2>¿Necesitás materiales para tu obra?</h2>
+          <p>Contanos qué necesitás y te cotizamos en minutos por WhatsApp.</p>
+        </div>
+        <a href="https://wa.me/573128622945" target="_blank" rel="noopener" class="btn btn--accent">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.35 0-2.6-.32-3.7-.9L3 21l1.9-5.7A8.46 8.46 0 0 1 3.5 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"/><path fill="currentColor" stroke="none" d="M16.4 14.4c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-.7-.3-1.4-.8-2-1.4-.5-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.3.2-.4.1-.1 0-.3 0-.4-.1-.1-.5-1.3-.7-1.8-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.1 1.6 2.5 4 3.5.6.2 1 .4 1.3.5.6.2 1.1.1 1.5-.1.5-.2 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.1-.4-.2Z"/></svg>
+          Cotiza por WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIOS ================= -->
+    <!-- Placeholder hasta tener reseñas reales del cliente (marcar como ficticios internamente, cap. 12) -->
+    <section id="testimonios" class="section">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="eyebrow">Lo que dicen de nosotros</span>
+          <h2>Testimonios</h2>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card testimonial" data-reveal>
+            <span class="testimonial__quote-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 17c-2 0-3.5-1.5-3.5-4S5 8 8 8v2.2c-1.3 0-2 .8-2 2.3.2 0 .4-.1.6-.1 1.2 0 2.1.9 2.1 2.1S9.2 17 8 17H7Zm9 0c-2 0-3.5-1.5-3.5-4S14 8 17 8v2.2c-1.3 0-2 .8-2 2.3.2 0 .4-.1.6-.1 1.2 0 2.1.9 2.1 2.1S17.2 17 16 17h-1Z"/></svg>
+            </span>
+            <blockquote>"Siempre tienen lo que necesito y me asesoran bien. Ya no compro en otro lado."</blockquote>
+            <div class="testimonial__author">
+              <span class="testimonial__avatar" aria-hidden="true"><img src="assets/images/testimonio-1.png" alt=""></span>
+              <div>
+                <strong>Jhon Fredy Zapata</strong>
+                <span>Cliente</span>
+              </div>
+            </div>
+          </div>
+          <div class="card testimonial" data-reveal>
+            <span class="testimonial__quote-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 17c-2 0-3.5-1.5-3.5-4S5 8 8 8v2.2c-1.3 0-2 .8-2 2.3.2 0 .4-.1.6-.1 1.2 0 2.1.9 2.1 2.1S9.2 17 8 17H7Zm9 0c-2 0-3.5-1.5-3.5-4S14 8 17 8v2.2c-1.3 0-2 .8-2 2.3.2 0 .4-.1.6-.1 1.2 0 2.1.9 2.1 2.1S17.2 17 16 17h-1Z"/></svg>
+            </span>
+            <blockquote>"Pedí el material por WhatsApp y me lo llevaron el mismo día a la obra. Muy cumplidos."</blockquote>
+            <div class="testimonial__author">
+              <span class="testimonial__avatar" aria-hidden="true"><img src="assets/images/testimonio-2.png" alt=""></span>
+              <div>
+                <strong>Luz Marina Restrepo</strong>
+                <span>Cliente</span>
+              </div>
+            </div>
+          </div>
+          <div class="card testimonial" data-reveal>
+            <span class="testimonial__quote-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 17c-2 0-3.5-1.5-3.5-4S5 8 8 8v2.2c-1.3 0-2 .8-2 2.3.2 0 .4-.1.6-.1 1.2 0 2.1.9 2.1 2.1S9.2 17 8 17H7Zm9 0c-2 0-3.5-1.5-3.5-4S14 8 17 8v2.2c-1.3 0-2 .8-2 2.3.2 0 .4-.1.6-.1 1.2 0 2.1.9 2.1 2.1S17.2 17 16 17h-1Z"/></svg>
+            </span>
+            <blockquote>"Precios justos y siempre me explican cuál producto sirve mejor para lo que necesito."</blockquote>
+            <div class="testimonial__author">
+              <span class="testimonial__avatar" aria-hidden="true"><img src="assets/images/testimonio-3.png" alt=""></span>
+              <div>
+                <strong>Carlos Andrés Gómez</strong>
+                <span>Cliente</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MAPA + CONTACTO ================= -->
+    <section id="contacto" class="section section--alt">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="eyebrow">Escribinos</span>
+          <h2>Contacto</h2>
+          <p>Contanos qué necesitás y te cotizamos rápido, sin compromiso.</p>
+        </div>
+
+        <div class="contact">
+          <div data-reveal>
+            <div class="contact__info">
+              <h3>Información</h3>
+              <ul>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
+                  <span>Carrera 8 #21-40, Pereira</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                  <span>Lun a sáb: 7:00 a.m. – 7:00 p.m.</span>
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.35 0-2.6-.32-3.7-.9L3 21l1.9-5.7A8.46 8.46 0 0 1 3.5 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"/></svg>
+                  <a href="https://wa.me/573128622945" target="_blank" rel="noopener">312 862 2945</a>
+                </li>
+              </ul>
+            </div>
+            <div class="contact__map">
+              <!-- Reemplazar el src por el embed real de Google Maps de la dirección del cliente -->
+              <iframe src="https://www.google.com/maps?q=Carrera+8+%2321-40,+Pereira,+Colombia&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación de Ferretería La Central"></iframe>
+            </div>
+          </div>
+
+          <!-- Formulario simple vía mailto: (sin backend). Para producción real,
+               conectar a Formspree/Web3Forms con el email del cliente. -->
+          <form class="form" action="mailto:contacto@ferreterialacentral.com" method="post" enctype="text/plain" data-reveal>
+            <div class="form__field">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="Nombre" required>
+            </div>
+            <div class="form__field">
+              <label for="telefono">Teléfono</label>
+              <input type="tel" id="telefono" name="Teléfono" required>
+            </div>
+            <div class="form__field">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="Mensaje" required></textarea>
+            </div>
+            <button type="submit" class="btn btn--brand">Enviar mensaje</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <!-- Componentes primero (definen los templates), main.js al final (los inyecta y agrega la interacción) -->
+  <script src="js/components/navbar.js"></script>
+  <script src="js/components/footer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

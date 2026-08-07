@@ -1,0 +1,108 @@
+/* ==========================================================================
+   VARIABLES GLOBALES — Plantilla Base (Golden Panda)
+   Única fuente de verdad para colores, tipografía, espaciados y efectos.
+   No hardcodear valores en otros archivos: siempre usar var(--...).
+
+   IMPORTANTE — nombrado semántico, no literal: a diferencia de un sitio de
+   un solo cliente, esta plantilla se clona para 8 rubros con paletas
+   totalmente distintas (dorado/negro, rojo/crema, azul/menta, etc.).
+   Por eso las variables se llaman --color-dark / --color-primary / etc.
+   y NO --color-navy / --color-blue como en un sitio de un único cliente:
+   así cada demo solo pisa los VALORES de este archivo (cap. 6 del
+   playbook), nunca los nombres, y el resto del CSS no se toca nunca.
+   ========================================================================== */
+
+:root {
+  /* ---- Paleta de marca (la define cada demo, ver cap. 6 del playbook) ---- */
+  --color-dark: #1A1A1A;      /* color más oscuro de la paleta: fondo hero/navbar/footer */
+  --color-primary: #D69A00;   /* color principal: links, botones, íconos */
+  --color-secondary: #3D3D3D; /* color de apoyo: base de degradés de botones */
+  --color-accent: #D69A00;    /* color de acento: CTA principal y detalles */
+  --color-accent-light: #F2B705; /* variante clara del acento, para hover */
+
+  /* Versión "r, g, b" de primary/dark/accent, para armar rgba() (overlays del hero, glow) */
+  --color-primary-rgb: 214, 154, 0;
+  --color-dark-rgb: 26, 26, 26;
+  --color-accent-rgb: 214, 154, 0;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-gray-900: #1b263b;      /* texto principal */
+  --color-gray-600: #52606d;      /* texto secundario */
+  --color-gray-300: #d9e2ec;      /* bordes, separadores */
+
+  --color-success: #2dd881;
+  --color-warning: #ffb703;
+
+  /* Alias semánticos: usar SIEMPRE estos en el resto del CSS, nunca los de arriba directo */
+  --color-bg: var(--color-white);
+  --color-bg-alt: #F4F4F4;        /* fondo alterno de sección, derivado de la paleta */
+  --color-surface: var(--color-white);
+  --color-text: var(--color-gray-900);
+  --color-text-muted: var(--color-gray-600);
+  --color-border: var(--color-gray-300);
+
+  --color-brand: var(--color-primary);
+  --color-brand-dark: var(--color-secondary);
+  --color-brand-darker: var(--color-dark);
+  --color-brand-accent: var(--color-accent);
+
+  /* Texto sobre fondos oscuros (navbar, footer, hero, cta-banner) */
+  --color-on-dark: rgba(255, 255, 255, 0.92);
+  --color-on-dark-muted: rgba(255, 255, 255, 0.68);
+
+  /* Degradé de botones */
+  --gradient-btn: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 50%, var(--color-secondary) 100%);
+  --gradient-btn-hover: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent-light) 50%, var(--color-primary) 100%);
+
+  /* Degradé oscuro reutilizable: hero, cta-banner, page-header */
+  --gradient-dark: linear-gradient(160deg, var(--color-dark) 0%, var(--color-secondary) 55%, var(--color-primary) 100%);
+
+  /* ---- Tipografía (la define cada demo según el rubro, ver cap. 6 y 13) ---- */
+  --font-heading: "Oswald", "Segoe UI", sans-serif;
+  --font-body: "Open Sans", "Segoe UI", sans-serif;
+
+  --fs-xs: 0.8rem;
+  --fs-sm: 0.9rem;
+  --fs-base: 1rem;
+  --fs-md: 1.15rem;
+  --fs-lg: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem);
+  --fs-xl: clamp(1.9rem, 1.4rem + 2vw, 2.8rem);
+  --fs-2xl: clamp(2.4rem, 1.6rem + 3.5vw, 4rem);
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-tight: 1.15;
+  --lh-normal: 1.55;
+
+  /* ---- Espaciado (escala consistente) ---- */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3.5rem;
+  --space-2xl: 6rem;
+
+  --container-width: 1180px;
+  --container-padding: clamp(1.25rem, 4vw, 3rem);
+
+  /* ---- Bordes, sombras, transiciones ---- */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.16);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.24);
+
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.35s ease;
+
+  --navbar-height: 76px;
+}
