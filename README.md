@@ -2,7 +2,7 @@
 
 Landing page de una sola página, instanciada desde `_plantilla-base` para el
 rubro **ferretería**, según el cap. 6 del playbook
-(`.docs/playbook-ventas-landing-pages.md`). HTML + CSS + JS puro, sin
+(`.docs/plan-de-proyecto/playbook-ventas-landing-pages.md`). HTML + CSS + JS puro, sin
 frameworks ni build.
 
 ## Cómo verla
