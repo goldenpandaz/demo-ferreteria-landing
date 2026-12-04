@@ -37,6 +37,7 @@ function setupMobileMenu() {
     const isOpen = links.classList.toggle("is-open");
     toggle.classList.toggle("is-active", isOpen);
     toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
   });
 
   links.querySelectorAll("a").forEach((link) => {

@@ -48,7 +48,8 @@
 /* Botón de máxima jerarquía (color de acento), para la llamada a la acción principal */
 .btn--accent {
   background: var(--color-brand-accent);
-  color: var(--color-white);
+  /* Texto oscuro sobre ámbar: ~7:1 de contraste (el blanco daba ~2.4:1) */
+  color: var(--color-dark);
 }
 
 .btn--accent:hover {

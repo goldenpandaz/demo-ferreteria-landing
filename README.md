@@ -31,6 +31,42 @@ rubro ferretería. Ese tono es demasiado claro para texto blanco encima
 un ámbar más oscuro (`#D69A00`) y el amarillo puro se reserva para
 `--color-accent-light` (hover, detalles).
 
+## Animaciones y efectos (GSAP + ScrollTrigger)
+
+Archivos nuevos: `js/animaciones.js` (~17 KB) y `css/efectos.css` (~15 KB). Más GSAP 3.12.5 y
+ScrollTrigger desde cdnjs, con `defer` y SRI. Siguen funcionando con doble clic en `index.html`
+(`file://`): scripts clásicos, sin módulos ni fetch, rutas relativas.
+
+Qué hay: titular del hero por palabras con desenfoque leve, parallax suave de foto y herramientas
+(solo escritorio), CTA con brillo, títulos por palabras con máscara, reglas de medición que se
+dibujan (bajo cada título, junto a la foto del hero y como "línea de proceso" en "Por qué
+comprarnos"), iconos de herramientas SVG de trazo, tiles de servicios que "se ensamblan",
+galería con profundidad, testimonios escalonados, barra de progreso de lectura, navbar que se oculta
+al bajar y gana fondo/línea ámbar, botón flotante de WhatsApp con pulso, hover con elevación y
+brillo, subrayados animados y foco visible.
+
+### Interruptores
+
+- `ANIMACIONES_ACTIVAS` (primera línea de `js/animaciones.js`): `false` apaga todo; la página queda
+  estática y completa.
+- Se apaga solo si el usuario tiene `prefers-reduced-motion`, si GSAP no carga (CDN caído) o si
+  llega muy tarde. Si algo lanza un error, el script deshace todo (try/catch).
+- Celular (<= 768 px) o equipo modesto: duraciones más cortas, sin desenfoque ni parallax.
+- Contadores: hoy NO hay (la cifra "+15 años" es inventada). Si el cliente da cifras reales, poner
+  `data-contador="15"` en el elemento y se anima solo.
+- El estado oculto de `[data-reveal]` solo se aplica sin `html.anim-on` (ver `css/base.css`);
+  el IntersectionObserver de `main.js` queda como respaldo.
+
+### Otros cambios de esta revisión
+
+- Botones ámbar: texto oscuro (el blanco daba ~2.4:1 de contraste).
+- Tiles de servicios: ya no recortan el texto ("Herramientas", "Materiales de construcción").
+- Celular: hero con mensaje y CTA primero, franja de confianza compacta, galería en 2 columnas,
+  menos aire vertical, botón de WhatsApp más chico, texto del pie legible.
+- `assets/images/galeria-2.png` pesaba 10 MB (5120x3840); se reescaló a 1400 px (~290 KB).
+- SEO/accesibilidad: Open Graph + Twitter card + theme-color, enlace "Saltar al contenido",
+  `aria-label` del menú que cambia, foco visible. Antes de publicar, `og:image` debe ser URL absoluta.
+
 ## Pendiente antes de vender
 
 Esta demo tiene datos de contacto **inventados** y fotos **placeholder**.

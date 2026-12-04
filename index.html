@@ -6,6 +6,16 @@
   <title>Ferretería La Central — Pereira</title>
   <meta name="description" content="Ferretería La Central en Pereira: herramientas, materiales de construcción, pintura, eléctrico y plomería con atención rápida y precios justos.">
 
+  <meta name="theme-color" content="#1A1A1A">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Ferretería La Central">
+  <meta property="og:title" content="Ferretería La Central — Todo para tu obra, en Pereira">
+  <meta property="og:description" content="Herramientas, materiales de construcción, pintura, eléctrico y plomería con atención rápida y domicilios el mismo día en Pereira.">
+  <!-- Para que las redes muestren la imagen, publicar y cambiar por la URL absoluta: https://TU-DOMINIO/assets/images/hero.png -->
+  <meta property="og:image" content="assets/images/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,17 +30,27 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/efectos.css">
 </head>
 <body>
 
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
   <div id="navbar-placeholder"></div>
 
-  <main>
+  <main id="contenido">
 
     <!-- ================= HERO ================= -->
     <!-- Bloque de color sólido (var(--color-dark)), no imagen de fondo con overlay:
          la foto va aparte, en un recuadro chico con marco y sombra dura desplazada. -->
     <section id="inicio" class="hero">
+      <!-- Herramientas decorativas (SVG de trazo): se dibujan y flotan con el scroll -->
+      <div class="hero__tools" aria-hidden="true">
+        <svg class="hero__tool hero__tool--a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 1 5.4-5.4l-3-3-3 3Z"/></svg>
+        <svg class="hero__tool hero__tool--b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l9.5-9.5"/><path d="M11 6.5l4-3.5 6 6-3.5 4z"/></svg>
+        <svg class="hero__tool hero__tool--c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg>
+        <svg class="hero__tool hero__tool--d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9z"/><circle cx="12" cy="11" r="3"/></svg>
+      </div>
       <div class="container hero__grid">
         <div data-reveal>
           <span class="badge">Pereira</span>
@@ -45,7 +65,7 @@
           </div>
         </div>
         <div class="hero__photo" data-reveal>
-          <img src="assets/images/hero.png" alt="Interior de Ferretería La Central con estanterías de herramientas y materiales" loading="eager">
+          <div class="hero__frame"><img src="assets/images/hero.png" alt="Interior de Ferretería La Central con estanterías de herramientas y materiales" width="678" height="452" loading="eager" decoding="async" fetchpriority="high"></div>
         </div>
       </div>
     </section>
@@ -299,5 +319,11 @@
   <script src="js/components/navbar.js"></script>
   <script src="js/components/footer.js"></script>
   <script src="js/main.js"></script>
+
+  <!-- Animaciones: GSAP 3.12.5 + ScrollTrigger (CDN con SRI) y js/animaciones.js. Todo con defer y rutas relativas
+       (funciona con doble clic, file://). Si el CDN falla o el usuario prefiere menos movimiento, la página queda estática y completa. -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="js/animaciones.js"></script>
 </body>
 </html>
